@@ -8,11 +8,10 @@ export default function Home() {
           Portfolio
         </p>
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-          My Work
+          Monwabisi Gasebone
         </h1>
         <p className="mx-auto max-w-xl text-lg text-zinc-600 dark:text-zinc-300">
-          Welcome to my portfolio. Use the links below to check the pages for
-          contact, skills, and projects.
+          Welcome to my portfolio. I am a passionate developer with a keen interest in building innovative and efficient solutions. Explore my projects, skills, and feel free to reach out for collaboration or inquiries.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <a
