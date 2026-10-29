@@ -10,11 +10,11 @@
   --color-line: #f0dfcc;
   --color-muted: #6b625a;
   --font-display: var(--font-bricolage), system-ui, sans-serif;
-  --font-body: var(--font-dm), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
 }
 
 body {
-  background: #fffaf4;
-  color: #1a1a1a;
-  font-family: var(--font-dm), system-ui, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
 }
