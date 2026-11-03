@@ -1,0 +1,102 @@
+import Image from "next/image";
+import Link from "next/link";
+import { site } from "@/lib/site";
+import { getFeaturedProject } from "@/lib/projects";
+
+export default async function Home() {
+  const featured = await getFeaturedProject();
+  const initials = site.name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  return (
+    <>
+      <section className="bg-ink text-white">
+        <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center">
+          {site.photo ? (
+            <Image
+              src={site.photo}
+              alt={`Photo of ${site.name}`}
+              width={160}
+              height={160}
+              priority
+              className="h-32 w-32 shrink-0 rounded-full object-cover sm:h-40 sm:w-40"
+            />
+          ) : (
+            <div
+              className="flex h-32 w-32 shrink-0 items-center justify-center rounded-full bg-brand font-display text-4xl text-ink sm:h-40 sm:w-40"
+              aria-hidden="true"
+            >
+              {initials}
+            </div>
+          )}
+
+          <div className="space-y-4">
+            <div>
+              <h1 className="font-display text-3xl sm:text-4xl">{site.name}</h1>
+              <p className="text-brand">{site.role}</p>
+            </div>
+            <p className="max-w-prose text-white/80">{site.intro}</p>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/projects"
+                className="rounded-lg bg-brand px-5 py-2.5 text-center font-medium text-ink"
+              >
+                View projects
+              </Link>
+              <Link
+                href="/contact"
+                className="rounded-lg border border-white/60 px-5 py-2.5 text-center"
+              >
+                Contact me
+              </Link>
+              <a
+                href="/cv.pdf"
+                download
+                className="rounded-lg border border-white/60 px-5 py-2.5 text-center"
+              >
+                Download CV
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-8">
+        <section className="rounded-xl border border-line bg-white p-4">
+          <h2 className="font-display text-lg">The role I want</h2>
+          <p className="mt-2 text-muted">{site.roleIWant}</p>
+        </section>
+
+        <section className="rounded-xl border border-line bg-white p-4">
+          <h2 className="font-display text-lg">Featured project</h2>
+          <div className="mt-3 flex h-28 items-center justify-center rounded-lg bg-brand-tint text-sm text-brand-dark">
+            screenshot
+          </div>
+          {featured ? (
+            <div className="mt-3 space-y-1">
+              <p className="font-medium">{featured.title}</p>
+              {featured.description && (
+                <p className="text-muted">{featured.description}</p>
+              )}
+              <Link
+                href="/projects"
+                className="inline-block text-sm text-brand-dark underline"
+              >
+                See all projects →
+              </Link>
+            </div>
+          ) : (
+            <p className="mt-3 text-muted">
+              Your featured project will show here once you tick Featured
+              capstone in the admin page.
+            </p>
+          )}
+        </section>
+      </div>
+    </>
+  );
+}

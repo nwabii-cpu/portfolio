@@ -24,10 +24,13 @@ export default function LoginPage() {
 
     if (error) {
       console.error("Sign-in error:", error.message);
+      const msg = error.message.toLowerCase();
       setError(
-        error.message.toLowerCase().includes("invalid login credentials")
+        msg.includes("invalid login credentials")
           ? "Wrong email or password."
-          : "Couldn't sign in. Try again."
+          : msg.includes("email not confirmed")
+            ? "This user is not confirmed yet. Confirm it in Supabase (Authentication, Users)."
+            : error.message
       );
       setLoading(false);
       return;
