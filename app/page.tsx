@@ -67,14 +67,14 @@ export default async function Home() {
 
       <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-8">
         <section className="rounded-xl border border-line bg-white p-4">
-          <h2 className="font-display text-lg">The role I want</h2>
+          <h2 className="font-display text-lg">Role that I'm seeking</h2>
           <p className="mt-2 text-muted">{site.roleIWant}</p>
         </section>
 
         <section className="rounded-xl border border-line bg-white p-4">
           <h2 className="font-display text-lg">Featured project</h2>
           <div className="mt-3 flex h-28 items-center justify-center rounded-lg bg-brand-tint text-sm text-brand-dark">
-            screenshot
+            screenshot of the featured project will appear here when im done with my portfolio
           </div>
           {featured ? (
             <div className="mt-3 space-y-1">
@@ -91,8 +91,7 @@ export default async function Home() {
             </div>
           ) : (
             <p className="mt-3 text-muted">
-              Your featured project will show here once you tick Featured
-              capstone in the admin page.
+              capstone project will appear here when im done with my portfolio
             </p>
           )}
         </section>
