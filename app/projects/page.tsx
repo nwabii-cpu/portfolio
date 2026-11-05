@@ -8,7 +8,7 @@ async function getProjects(): Promise<Project[]> {
     const supabase = await createClient();
     const { data } = await supabase
       .from("projects")
-      .select("id, slug, title, description, stack, live_url, repo_url, featured")
+      .select("id, slug, title, description, stack, live_url, repo_url, image_url, featured")
       .order("featured", { ascending: false })
       .order("title");
     return (data ?? []) as Project[];
@@ -33,9 +33,13 @@ export default async function ProjectsPage() {
               Featured capstone
             </span>
           )}
-          <div className="flex h-36 items-center justify-center rounded-lg bg-brand-tint text-sm text-brand-dark">
-            screenshot
-          </div>
+          {p.image_url ? (
+            <img src={p.image_url} alt={p.title} className="h-44 w-full rounded-lg object-cover" />
+          ) : (
+            <div className="flex h-36 items-center justify-center rounded-lg bg-brand-tint text-sm text-brand-dark">
+              screenshot
+            </div>
+          )}
           <h2 className="font-display text-xl">{p.title}</h2>
           {p.description && <p className="text-muted">{p.description}</p>}
           {p.stack && p.stack.length > 0 && (

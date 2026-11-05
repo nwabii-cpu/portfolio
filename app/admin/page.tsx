@@ -89,6 +89,7 @@ export default async function AdminPage({
 
           <form action={saveProject} key={editing?.id ?? "new"} className="space-y-4">
             <input type="hidden" name="id" defaultValue={editing?.id ?? ""} />
+            <input type="hidden" name="existing_image_url" defaultValue={editing?.image_url ?? ""} />
 
             <div>
               <label htmlFor="title" className="mb-1 block text-sm">Title</label>
@@ -138,6 +139,35 @@ export default async function AdminPage({
                 />
               </div>
             </div>
+
+            <div className="space-y-2 rounded-lg border border-dashed border-line bg-brand-tint p-3">
+              <label htmlFor="image" className="mb-1 block text-sm font-medium">Project screenshot</label>
+              <input
+                id="image"
+                name="image"
+                type="file"
+                accept="image/*"
+                className="block w-full text-sm text-muted file:mr-3 file:rounded-md file:border-0 file:bg-brand file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink"
+              />
+              <div>
+                <label htmlFor="image_url" className="mb-1 block text-sm">Or paste image URL</label>
+                <input
+                  id="image_url"
+                  name="image_url"
+                  type="url"
+                  placeholder="https://example.com/project.png"
+                  defaultValue={editing?.image_url ?? ""}
+                  className={field}
+                />
+              </div>
+              {editing?.image_url && (
+                <div className="pt-2">
+                  <p className="mb-2 text-xs text-muted">Current screenshot</p>
+                  <img src={editing.image_url} alt={editing.title} className="h-32 w-full rounded-lg object-cover" />
+                </div>
+              )}
+            </div>
+
             <label className="flex items-center gap-2 text-sm">
               <input
                 type="checkbox"

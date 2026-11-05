@@ -21,7 +21,7 @@ export default function SiteHeader() {
           Monwabisi Gasebone
         </Link>
 
-        <nav className="hidden gap-6 text-sm md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-6 text-sm md:flex" aria-label="Main navigation">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -31,6 +31,12 @@ export default function SiteHeader() {
               {link.label}
             </Link>
           ))}
+          <Link
+            href="/admin/login"
+            className="rounded-lg border border-line bg-white px-3 py-1.5 font-medium text-ink hover:border-brand hover:text-brand-dark"
+          >
+            Sign in
+          </Link>
         </nav>
 
         <button
@@ -65,6 +71,15 @@ export default function SiteHeader() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/admin/login"
+                onClick={() => setOpen(false)}
+                className="block py-2 text-sm font-medium text-brand-dark"
+              >
+                Sign in
+              </Link>
+            </li>
           </ul>
         </nav>
       )}
