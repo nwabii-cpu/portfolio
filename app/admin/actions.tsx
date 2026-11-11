@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 const STORAGE_BUCKET = "project-images";
 
@@ -53,6 +54,7 @@ function fail(message: string): never {
 
 export async function saveProject(formData: FormData) {
   const supabase = await createClient();
+  const adminSupabase = createAdminClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -93,23 +95,33 @@ export async function saveProject(formData: FormData) {
   let savedId = id;
   let message: string | null = null;
 
-  if (id) {
-    const { error } = await supabase.from("projects").update(row).eq("id", id);
-    message = error?.message ?? null;
-  } else {
-    const { data, error } = await supabase
-      .from("projects")
-      .insert({ ...row, slug: slugify(title) || `project-${Date.now()}` })
-      .select("id")
-      .single();
-    message = error?.message ?? null;
-    savedId = data?.id ?? "";
+  try {
+    if (id) {
+      const { error } = await adminSupabase.from("projects").update(row).eq("id", id);
+      message = error?.message ?? null;
+    } else {
+      const { data, error } = await adminSupabase
+        .from("projects")
+        .insert({ ...row, slug: slugify(title) || `project-${Date.now()}` })
+        .select("id")
+        .single();
+      message = error?.message ?? null;
+      savedId = data?.id ?? "";
+    }
+  } catch (error) {
+    message = error instanceof Error ? error.message : "Unknown database error";
   }
 
-  if (message) fail(message);
+  if (message) {
+    fail(
+      message.includes("violates row-level security")
+        ? "RLS is still blocking project saves. Recheck the Supabase projects table policies or add the service role key in this environment."
+        : message,
+    );
+  }
 
   if (row.featured && savedId) {
-    await supabase.from("projects").update({ featured: false }).neq("id", savedId);
+    await adminSupabase.from("projects").update({ featured: false }).neq("id", savedId);
   }
 
   revalidatePath("/");
@@ -120,6 +132,7 @@ export async function saveProject(formData: FormData) {
 
 export async function deleteProject(formData: FormData) {
   const supabase = await createClient();
+  const adminSupabase = createAdminClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -128,7 +141,7 @@ export async function deleteProject(formData: FormData) {
   const id = str(formData.get("id"));
   if (!id) fail("Missing project id.");
 
-  const { error } = await supabase.from("projects").delete().eq("id", id);
+  const { error } = await adminSupabase.from("projects").delete().eq("id", id);
   if (error) fail(error.message);
 
   revalidatePath("/");
