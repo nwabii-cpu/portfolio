@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { sendMessage } from "./actions";
 import type { ContactState } from "./types";
 
-const field = "w-full rounded-lg border border-line bg-white px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/30";
+const field = "w-full rounded-lg border border-line bg-panel px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/30";
 
 export default function ContactPage() {
   const [state, formAction, isPending] = useActionState<ContactState, FormData>(
@@ -24,7 +24,7 @@ export default function ContactPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8">
       <div className="space-y-3">
-        <h1 className="font-display text-3xl">Contact</h1>
+        <h1 className="font-display text-4xl">Contact</h1>
         <p className="text-muted">
           If you would like to get in touch with me, please fill out the form below.
         </p>
@@ -64,7 +64,7 @@ export default function ContactPage() {
 
         {state && (
           <p
-            className={`text-center text-sm ${state.ok ? "text-green-700" : "text-red-700"}`}
+            className={`text-center text-sm ${state.ok ? "text-green-300" : "text-red-300"}`}
             aria-live="polite"
           >
             {state.message}

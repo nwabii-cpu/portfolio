@@ -10,14 +10,14 @@ const skills = [
 export default function SkillsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-8">
-      <h1 className="font-display text-3xl">Skills</h1>
+      <h1 className="font-display text-4xl">Skills</h1>
       <p className="text-muted">Each skill links to evidence of my work.</p>
 
       <ul className="space-y-3">
         {skills.map((s) => (
-          <li key={s.name} className="rounded-xl border border-line bg-white p-4">
+          <li key={s.name} className="rounded-xl border border-line bg-panel p-4">
             <div className="flex items-center justify-between">
-              <span className="font-display">{s.name}</span>
+              <span className="font-display text-xl">{s.name}</span>
               <a href={s.evidence} className="text-sm text-brand-dark underline">
                 Evidence ↗
               </a>

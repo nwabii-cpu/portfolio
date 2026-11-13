@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import Link from "next/link";
+import { Instrument_Serif, DM_Sans } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const dmSans = DM_Sans({
@@ -25,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${dmSans.variable}`}>
-      <body className="flex min-h-screen flex-col bg-cream text-ink antialiased">
+    <html lang="en" className={`${instrument.variable} ${dmSans.variable}`}>
+      <body className="flex min-h-screen flex-col bg-cream text-snow antialiased">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-line">
@@ -45,6 +48,10 @@ export default function RootLayout({
             <a href="/cv.pdf" download className="hover:text-brand-dark hover:underline">
               CV
             </a>
+            <span aria-hidden="true">·</span>
+            <Link href="/admin/login" className="hover:text-brand-dark hover:underline">
+              Admin login
+            </Link>
           </div>
         </footer>
       </body>

@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 const field =
-  "w-full rounded-lg border border-line bg-white px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/30";
+  "w-full rounded-lg border border-line bg-panel px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/30";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -41,12 +42,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="bg-ink">
-      <div className="mx-auto flex min-h-[70vh] max-w-3xl items-center justify-center px-4 py-10">
-        <div className="w-full max-w-sm space-y-4 rounded-2xl bg-cream p-6">
+    <div className="bg-[radial-gradient(circle_at_50%_35%,#b51a2b_0%,#541a2e_34%,#161b2f_74%)]">
+      <div className="mx-auto flex min-h-[75vh] max-w-3xl items-center justify-center px-4 py-10">
+        <div className="w-full max-w-sm space-y-4 rounded-2xl border border-line bg-cream/90 p-6">
           <span className="block h-3 w-3 rounded-full bg-brand" aria-hidden="true" />
           <div className="space-y-1">
-            <h1 className="font-display text-2xl">Welcome back</h1>
+            <h1 className="font-display text-4xl">Welcome back</h1>
             <p className="text-sm text-muted">Owner access only.</p>
           </div>
 
@@ -81,7 +82,7 @@ export default function LoginPage() {
             </div>
 
             {error && (
-              <p role="alert" className="text-sm text-red-700">
+              <p role="alert" className="text-sm text-red-300">
                 {error}
               </p>
             )}
@@ -94,6 +95,10 @@ export default function LoginPage() {
               {loading ? "Signing in…" : "Sign in"}
             </button>
           </form>
+
+          <Link href="/" className="block text-center text-sm text-brand-dark hover:underline">
+            ← Back to site
+          </Link>
         </div>
       </div>
     </div>

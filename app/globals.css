@@ -1,20 +1,30 @@
 @import "tailwindcss";
 
-/* Orange and ink palette */
+/* Navy night with red glow */
 @theme {
-  --color-cream: #fffaf4;
-  --color-ink: #1a1a1a;
-  --color-brand: #ff6b1a;
-  --color-brand-tint: #ffe6d3;
-  --color-brand-dark: #9a3e00;
-  --color-line: #f0dfcc;
-  --color-muted: #6b625a;
-  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --color-cream: #161b2f;       /* page background */
+  --color-ink: #161b2f;         /* dark text on peach buttons, dark bars */
+  --color-snow: #f3f1ee;        /* main text */
+  --color-panel: #1e2742;       /* cards and inputs */
+  --color-brand: #ffa586;       /* peach accent */
+  --color-brand-tint: #3a1d33;  /* chips and soft boxes */
+  --color-brand-dark: #ffa586;  /* link text */
+  --color-crimson: #b51a2b;
+  --color-burgundy: #541a2e;
+  --color-line: #2f3a5c;
+  --color-muted: #b8c0d6;
+  --font-display: var(--font-instrument), Georgia, serif;
   --font-body: var(--font-dm-sans), system-ui, sans-serif;
 }
 
 body {
   background: var(--color-cream);
-  color: var(--color-ink);
+  color: var(--color-snow);
   font-family: var(--font-body);
+}
+
+/* Headings use the italic serif */
+.font-display {
+  font-style: italic;
+  font-weight: 400;
 }

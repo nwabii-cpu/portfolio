@@ -7,7 +7,7 @@ import DeleteButton from "./DeleteButton";
 import { saveProject, deleteProject } from "./actions";
 
 const field =
-  "w-full rounded-lg border border-line bg-white px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/30";
+  "w-full rounded-lg border border-line bg-panel px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/30";
 
 export default async function AdminPage({
   searchParams,
@@ -27,7 +27,7 @@ export default async function AdminPage({
 
   return (
     <div>
-      <div className="bg-ink text-white">
+      <div className="border-b border-line bg-ink text-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
           <span className="font-display">Admin</span>
           <SignOutButton />
@@ -36,13 +36,13 @@ export default async function AdminPage({
 
       <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8">
         {error && (
-          <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
+          <p role="alert" className="rounded-lg border border-crimson/60 bg-crimson/20 px-3 py-2 text-sm text-red-200">
             {error}
           </p>
         )}
 
         <div className="flex items-center justify-between">
-          <h1 className="font-display text-3xl">Projects</h1>
+          <h1 className="font-display text-4xl">Projects</h1>
           <Link
             href="/admin"
             className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-ink"
@@ -58,7 +58,7 @@ export default async function AdminPage({
           {projects.map((p) => (
             <li
               key={p.id}
-              className="flex items-center justify-between rounded-xl border border-line bg-white p-4"
+              className="flex items-center justify-between rounded-xl border border-line bg-panel p-4"
             >
               <div>
                 <p className="font-display">{p.title}</p>
@@ -82,8 +82,8 @@ export default async function AdminPage({
           ))}
         </ul>
 
-        <section className="space-y-4 rounded-xl border border-line bg-white p-4">
-          <h2 className="font-display text-xl">
+        <section className="space-y-4 rounded-xl border border-line bg-panel p-4">
+          <h2 className="font-display text-2xl">
             {editing ? "Edit project" : "Add project"}
           </h2>
 
@@ -188,7 +188,7 @@ export default async function AdminPage({
               {editing && (
                 <Link
                   href="/admin"
-                  className="rounded-lg border border-ink px-4 py-2.5 text-center"
+                  className="rounded-lg border border-line px-4 py-2.5 text-center text-snow"
                 >
                   Cancel
                 </Link>

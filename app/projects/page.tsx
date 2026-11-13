@@ -22,14 +22,14 @@ export default async function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-8">
-      <h1 className="font-display text-3xl">Projects</h1>
+      <h1 className="font-display text-4xl">Projects</h1>
 
       {projects.length === 0 && <p className="text-muted">No projects yet.</p>}
 
       {projects.map((p) => (
-        <article key={p.id} className="space-y-3 rounded-xl border border-line bg-white p-4">
+        <article key={p.id} className="space-y-3 rounded-xl border border-line bg-panel p-4">
           {p.featured && (
-            <span className="inline-block rounded-full bg-brand-tint px-3 py-1 text-xs text-brand-dark">
+            <span className="inline-block rounded-full bg-crimson px-3 py-1 text-xs text-white">
               Featured capstone
             </span>
           )}
@@ -40,7 +40,7 @@ export default async function ProjectsPage() {
               screenshot
             </div>
           )}
-          <h2 className="font-display text-xl">{p.title}</h2>
+          <h2 className="font-display text-2xl">{p.title}</h2>
           {p.description && <p className="text-muted">{p.description}</p>}
           {p.stack && p.stack.length > 0 && (
             <ul className="flex flex-wrap gap-2">
