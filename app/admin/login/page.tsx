@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { hasSupabaseConfig } from "@/lib/supabase/env";
 
 const field =
   "w-full rounded-lg border border-line bg-panel px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/30";
@@ -19,6 +20,12 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     setError(null);
+
+    if (!hasSupabaseConfig) {
+      setError("Supabase is not configured for this deployment yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.");
+      setLoading(false);
+      return;
+    }
 
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -51,6 +58,12 @@ export default function LoginPage() {
             <p className="text-sm text-muted">Owner access only.</p>
           </div>
 
+          {error && (
+            <p role="alert" className="rounded-md border border-red-400/40 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+              {error}
+            </p>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label htmlFor="email" className="mb-1 block text-sm">
@@ -80,12 +93,6 @@ export default function LoginPage() {
                 className={field}
               />
             </div>
-
-            {error && (
-              <p role="alert" className="text-sm text-red-300">
-                {error}
-              </p>
-            )}
 
             <button
               type="submit"
