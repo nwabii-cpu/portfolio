@@ -57,7 +57,7 @@ export default function ContactPage() {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full rounded-lg bg-brand px-4 py-2.5 font-medium text-ink disabled:opacity-60"
+          className="btn btn-primary w-full rounded-lg bg-brand px-4 py-2.5 font-medium text-ink disabled:opacity-60"
         >
           {isPending ? "Sending…" : "Send message"}
         </button>

@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import type { Project } from "@/lib/projects";
+import { stackHasSkill } from "@/lib/skills";
 
 export const dynamic = "force-dynamic";
 
@@ -17,14 +19,36 @@ async function getProjects(): Promise<Project[]> {
   }
 }
 
-export default async function ProjectsPage() {
-  const projects = await getProjects();
+export default async function ProjectsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ skill?: string }>;
+}) {
+  const { skill } = await searchParams;
+  const all = await getProjects();
+  const projects = skill ? all.filter((p) => stackHasSkill(p.stack, skill)) : all;
 
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-8">
       <h1 className="font-display text-4xl">Projects</h1>
 
-      {projects.length === 0 && <p className="text-muted">No projects yet.</p>}
+      {skill && (
+        <div className="flex items-center justify-between rounded-lg bg-brand-tint px-3 py-2 text-sm text-brand-dark">
+          <span>
+            Showing projects that use{" "}
+            <strong className="font-medium">{skill}</strong>
+          </span>
+          <Link href="/projects" className="underline hover:text-white">
+            Clear
+          </Link>
+        </div>
+      )}
+
+      {projects.length === 0 && (
+        <p className="text-muted">
+          {skill ? `No projects use ${skill} yet.` : "No projects yet."}
+        </p>
+      )}
 
       {projects.map((p) => (
         <article key={p.id} className="space-y-3 rounded-xl border border-line bg-panel p-4">
@@ -45,7 +69,14 @@ export default async function ProjectsPage() {
           {p.stack && p.stack.length > 0 && (
             <ul className="flex flex-wrap gap-2">
               {p.stack.map((s) => (
-                <li key={s} className="rounded-full bg-brand-tint px-3 py-1 text-xs text-brand-dark">
+                <li
+                  key={s}
+                  className={`rounded-full px-3 py-1 text-xs ${
+                    skill && stackHasSkill([s], skill)
+                      ? "bg-brand font-medium text-ink"
+                      : "bg-brand-tint text-brand-dark"
+                  }`}
+                >
                   {s}
                 </li>
               ))}

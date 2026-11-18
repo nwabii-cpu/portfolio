@@ -42,20 +42,20 @@ export default async function Home() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/projects"
-              className="rounded-lg bg-brand px-5 py-2.5 text-center font-medium text-ink"
+              className="btn btn-primary rounded-lg bg-brand px-5 py-2.5 text-center font-medium text-ink"
             >
               View projects
             </Link>
             <Link
               href="/contact"
-              className="rounded-lg border border-white/60 px-5 py-2.5 text-center"
+              className="btn btn-outline rounded-lg border border-white/60 px-5 py-2.5 text-center"
             >
               Contact me
             </Link>
             <a
               href="/cv.pdf"
               download
-              className="rounded-lg border border-white/60 px-5 py-2.5 text-center"
+              className="btn btn-outline rounded-lg border border-white/60 px-5 py-2.5 text-center"
             >
               Download CV
             </a>

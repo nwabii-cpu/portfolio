@@ -48,13 +48,24 @@ async function uploadProjectImage(
   return publicData.publicUrl || null;
 }
 
+// Uses the service-role client when it is configured. If that key is missing
+// (for example on Vercel), fall back to the signed-in session: your owner
+// policies in Supabase still allow it, and the page no longer crashes.
+function getDb(fallback: Awaited<ReturnType<typeof createClient>>) {
+  try {
+    return createAdminClient() as unknown as typeof fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 function fail(message: string): never {
   redirect(`/admin?error=${encodeURIComponent(message)}`);
 }
 
 export async function saveProject(formData: FormData) {
   const supabase = await createClient();
-  const adminSupabase = createAdminClient();
+  const adminSupabase = getDb(supabase);
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -71,7 +82,7 @@ export async function saveProject(formData: FormData) {
 
   try {
     if (uploadedImage instanceof File && uploadedImage.size > 0) {
-      imageUrl = (await uploadProjectImage(supabase, uploadedImage)) ?? pastedImageUrl ?? existingImageUrl ?? null;
+      imageUrl = (await uploadProjectImage(adminSupabase, uploadedImage)) ?? pastedImageUrl ?? existingImageUrl ?? null;
     } else if (pastedImageUrl) {
       imageUrl = pastedImageUrl;
     }
@@ -132,7 +143,7 @@ export async function saveProject(formData: FormData) {
 
 export async function deleteProject(formData: FormData) {
   const supabase = await createClient();
-  const adminSupabase = createAdminClient();
+  const adminSupabase = getDb(supabase);
   const {
     data: { user },
   } = await supabase.auth.getUser();

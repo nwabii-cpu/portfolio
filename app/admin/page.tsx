@@ -4,6 +4,9 @@ import { createClient } from "@/lib/supabase/server";
 import { getProjects } from "@/lib/projects";
 import SignOutButton from "./SignOutButton";
 import DeleteButton from "./DeleteButton";
+import AddButton from "./AddButton";
+import SubmitButton from "./SubmitButton";
+import ImageInput from "./ImageInput";
 import { saveProject, deleteProject } from "./actions";
 
 const field =
@@ -43,12 +46,7 @@ export default async function AdminPage({
 
         <div className="flex items-center justify-between">
           <h1 className="font-display text-4xl">Projects</h1>
-          <Link
-            href="/admin"
-            className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-ink"
-          >
-            + Add
-          </Link>
+          <AddButton />
         </div>
 
         <ul className="space-y-3">
@@ -68,8 +66,8 @@ export default async function AdminPage({
               </div>
               <div className="flex items-center gap-3">
                 <Link
-                  href={`/admin?edit=${p.id}`}
-                  className="text-sm text-brand-dark underline"
+                  href={`/admin?edit=${p.id}#project-form`}
+                  className="text-sm text-brand-dark underline transition-colors hover:text-white"
                 >
                   Edit
                 </Link>
@@ -82,12 +80,12 @@ export default async function AdminPage({
           ))}
         </ul>
 
-        <section className="space-y-4 rounded-xl border border-line bg-panel p-4">
+        <section id="project-form" className="scroll-mt-6 space-y-4 rounded-xl border border-line bg-panel p-4">
           <h2 className="font-display text-2xl">
             {editing ? "Edit project" : "Add project"}
           </h2>
 
-          <form action={saveProject} key={editing?.id ?? "new"} className="space-y-4">
+          <form action={saveProject} key={`${editing?.id ?? "new"}-${projects.length}`} className="space-y-4">
             <input type="hidden" name="id" defaultValue={editing?.id ?? ""} />
             <input type="hidden" name="existing_image_url" defaultValue={editing?.image_url ?? ""} />
 
@@ -142,13 +140,7 @@ export default async function AdminPage({
 
             <div className="space-y-2 rounded-lg border border-dashed border-line bg-brand-tint p-3">
               <label htmlFor="image" className="mb-1 block text-sm font-medium">Project screenshot</label>
-              <input
-                id="image"
-                name="image"
-                type="file"
-                accept="image/*"
-                className="block w-full text-sm text-muted file:mr-3 file:rounded-md file:border-0 file:bg-brand file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink"
-              />
+              <ImageInput className="block w-full text-sm text-muted file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-brand file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink file:transition hover:file:brightness-110" />
               <div>
                 <label htmlFor="image_url" className="mb-1 block text-sm">Or paste image URL</label>
                 <input
@@ -179,16 +171,11 @@ export default async function AdminPage({
             </label>
 
             <div className="flex gap-3">
-              <button
-                type="submit"
-                className="flex-1 rounded-lg bg-brand px-4 py-2.5 font-medium text-ink"
-              >
-                Save
-              </button>
+              <SubmitButton>Save</SubmitButton>
               {editing && (
                 <Link
                   href="/admin"
-                  className="rounded-lg border border-line px-4 py-2.5 text-center text-snow"
+                  className="btn btn-outline rounded-lg border border-line px-4 py-2.5 text-center text-snow"
                 >
                   Cancel
                 </Link>

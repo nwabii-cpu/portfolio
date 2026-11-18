@@ -17,7 +17,7 @@ return (
     <button
         type="button"
         onClick={handleSignOut}
-        className="text-sm text-white/80 hover:text-white hover:underline"
+        className="text-sm text-white/80 transition-colors hover:text-brand hover:underline"
         >
         Sign out
     </button>
