@@ -63,42 +63,71 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-8">
-        <section className="rounded-xl border border-line bg-panel p-4">
-          <h2 className="font-display text-2xl">Role that I&apos;m seeking</h2>
-          <p className="mt-2 text-muted">{site.roleIWant}</p>
+      <div className="mx-auto w-full max-w-4xl px-4 py-14">
+        <section>
+          <h2 className="font-display text-4xl sm:text-5xl">Role that I&apos;m seeking</h2>
+          <p className="mt-5 text-lg leading-relaxed text-muted sm:text-xl">{site.roleIWant}</p>
         </section>
 
-        <section className="rounded-xl border border-line bg-panel p-4">
-          <h2 className="font-display text-2xl">Featured project</h2>
+        <hr className="my-12 border-line sm:my-14" />
+
+        <section>
+          <h2 className="font-display text-4xl sm:text-5xl">Featured project</h2>
           {featured?.image_url ? (
-            <div className="mt-3 overflow-hidden rounded-lg border border-line bg-brand-tint">
+            <div className="mt-5 overflow-hidden rounded-xl border border-line bg-ink">
+              <div className="flex h-7 items-center gap-1.5 bg-line px-3" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-muted" />
+                <span className="h-2.5 w-2.5 rounded-full bg-muted" />
+                <span className="h-2.5 w-2.5 rounded-full bg-muted" />
+                <span className="ml-3 h-3.5 w-1/3 rounded-full bg-ink" />
+              </div>
               <img
                 src={featured.image_url}
                 alt={featured.title}
-                className="h-52 w-full object-cover"
+                className="block h-auto w-full"
               />
             </div>
           ) : (
-            <div className="mt-3 flex h-28 items-center justify-center rounded-lg bg-brand-tint text-sm text-brand-dark">
+            <div className="mt-5 flex h-40 items-center justify-center rounded-xl bg-brand-tint px-4 text-center text-brand-dark">
               screenshot of the featured project will appear here when I&apos;m done with my portfolio
             </div>
           )}
           {featured ? (
-            <div className="mt-3 space-y-1">
-              <p className="font-medium">{featured.title}</p>
-              {featured.description && (
-                <p className="text-muted">{featured.description}</p>
+            <div className="mt-6">
+              <p className="text-2xl font-semibold sm:text-3xl">{featured.title}</p>
+              {(featured.summary || featured.description) && (
+                <p className="mt-3 whitespace-pre-line text-lg leading-relaxed text-muted sm:text-xl">
+                  {featured.summary || featured.description}
+                </p>
               )}
-              <Link
-                href="/projects"
-                className="inline-block text-sm text-brand-dark underline"
-              >
-                See all projects →
-              </Link>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {featured.live_url && (
+                  <a
+                    href={featured.live_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary rounded-lg bg-brand px-5 py-2.5 font-medium text-ink"
+                  >
+                    Live site ↗
+                  </a>
+                )}
+                {featured.repo_url && (
+                  <a
+                    href={featured.repo_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline rounded-lg border border-white/60 px-5 py-2.5"
+                  >
+                    Repo ↗
+                  </a>
+                )}
+                <Link href="/projects" className="text-brand-dark underline sm:ml-2">
+                  See all projects →
+                </Link>
+              </div>
             </div>
           ) : (
-            <p className="mt-3 text-muted">
+            <p className="mt-5 text-lg text-muted">
               capstone project will appear here when I&apos;m done with my portfolio
             </p>
           )}
