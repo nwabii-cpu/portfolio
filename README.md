@@ -1,3 +1,7 @@
+
+
+
+
 # Portfolio
 
 This is my  personal portfolio website, built for the Final React Portfolio Project.
@@ -26,6 +30,6 @@ When I hit errors I couldn't make sense of, I pasted them in and asked for a pla
 
 **3. Setting up Supabase and fixing login**
 I had trouble getting authentication working with Supabase. The AI helped me work through the configuration and troubleshoot the login problem step by step until it worked.
-
+https://drive.google.com/file/d/1097C_rt6V6hmbCBZVWyjmRjEwt414Rch/view?usp=drive_link
 
 
