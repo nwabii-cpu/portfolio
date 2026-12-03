@@ -2,7 +2,7 @@
 
 import { useFormStatus } from "react-dom";
 
-// Shows "Saving..." and blocks double clicks while the form is being sent.
+// Shows "Saving" and blocks double clicks 
 export default function SubmitButton({ children }: { children: React.ReactNode }) {
   const { pending } = useFormStatus();
 

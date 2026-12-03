@@ -1,5 +1,5 @@
 "use server";
-
+//server action to send contact data to supabase and validation
 import { createClient } from "@/lib/supabase/server";
 import type { ContactState } from "./types";
 

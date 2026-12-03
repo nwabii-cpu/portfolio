@@ -118,11 +118,11 @@ export default async function Home() {
                     rel="noopener noreferrer"
                     className="btn btn-outline rounded-lg border border-white/60 px-5 py-2.5"
                   >
-                    Repo ↗
+                    Repo 
                   </a>
                 )}
                 <Link href="/projects" className="text-brand-dark underline sm:ml-2">
-                  See all projects →
+                  See all projects
                 </Link>
               </div>
             </div>

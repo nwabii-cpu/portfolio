@@ -1,10 +1,10 @@
 export type Skill = {
   name: string;
-  // Optional: for a skill that is NOT used in any project on your site.
-  // Link to a repo, certificate or anything a recruiter can open.
+  // for a skill that is not maybe like used in any project on my site 
+  // Link to a repo, certificate or any link employer can open
   proof?: { label: string; href: string };
 };
-
+  
 export type Stage = {
   title: string;
   blurb: string;

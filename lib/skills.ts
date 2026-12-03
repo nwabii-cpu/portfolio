@@ -1,7 +1,7 @@
 export type Skill = {
   name: string;
-  // Optional: for a skill that is NOT used in any project on your site.
-  // Link to a repo, certificate or anything a recruiter can open.
+  // for a skill that is not maybe like used in any project on my site 
+  // Link to a repo, certificate or any link employer can open
   proof?: { label: string; href: string };
 };
 
@@ -16,12 +16,12 @@ export type Stage = {
 export const stages: Stage[] = [
   {
     title: "Foundations",
-    blurb: "Building pages that work on any screen.",
+    blurb: "Building pages and websites that are responsive.",
     skills: [{ name: "HTML" }, { name: "CSS" }, { name: "JavaScript" }],
   },
   {
     title: "Back-end basics",
-    blurb: "Server-side logic and data.",
+    blurb: "Server-side logic and data handling.",
     skills: [{ name: "Python" }],
   },
   {
@@ -37,7 +37,7 @@ export const stages: Stage[] = [
   },
 ];
 
-// "Tailwind" and "Tailwind CSS" should count as the same skill.
+// "Tailwind" and "Tailwind CSS" same skill
 const ALIASES: Record<string, string> = {
   tailwind: "tailwindcss",
   js: "javascript",

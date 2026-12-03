@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const MAX_MB = 4;
 
-// Blocks very large screenshots before they are sent, because big uploads fail silently.
+// Block very large screenshots before they are sent, big images can make the server crash 
 export default function ImageInput({ className }: { className?: string }) {
   const [message, setMessage] = useState<string | null>(null);
 

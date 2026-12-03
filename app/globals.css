@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
-/* Navy night with red glow */
+
 @theme {
-  --color-cream: #161b2f;       /* page background */
-  --color-ink: #161b2f;         /* dark text on peach buttons, dark bars */
-  --color-snow: #f3f1ee;        /* main text */
-  --color-panel: #1e2742;       /* cards and inputs */
-  --color-brand: #ffa586;       /* peach accent */
-  --color-brand-tint: #3a1d33;  /* chips and soft boxes */
-  --color-brand-dark: #ffa586;  /* link text */
+  --color-cream: #161b2f;      
+  --color-ink: #161b2f;        
+  --color-snow: #f3f1ee;       
+  --color-panel: #1e2742;       
+  --color-brand: #ffa586;       
+  --color-brand-tint: #3a1d33; 
+  --color-brand-dark: #ffa586; 
   --color-crimson: #b51a2b;
   --color-burgundy: #541a2e;
   --color-line: #2f3a5c;
@@ -29,7 +29,7 @@ body {
   font-weight: 400;
 }
 
-/* Buttons: smooth hover effect (use with .btn and .btn-primary or .btn-outline) */
+/* Buttons: smooth hover effect */
 .btn {
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease,
