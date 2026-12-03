@@ -9,5 +9,5 @@ export const site = {
   github: "https://github.com/nwabii-cpu",
   linkedin: "https://www.linkedin.com/in/monwabisi-gasebone-338847279",
   photo: "/portfolio.png",
-  CV: "/cv.pdf",
+  CV: "/CV_Monwabisi_Gasebone(1).docx",
 };
