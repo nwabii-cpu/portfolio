@@ -32,8 +32,7 @@ export default function SiteHeader() {
   return (
     <header className="border-b border-line bg-cream">
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-display text-xl">
-          <span className="h-2.5 w-2.5 rounded-full bg-brand" aria-hidden="true" />
+        <Link href="/" className="flex items-center gap-2 font-body text-lg font-semibold tracking-wide">
           {site.name}
         </Link>
 
