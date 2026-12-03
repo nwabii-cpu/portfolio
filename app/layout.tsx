@@ -45,7 +45,7 @@ export default function RootLayout({
               LinkedIn
             </a>
             <span aria-hidden="true">·</span>
-            <a href="/cv.pdf" download className="hover:text-brand-dark hover:underline">
+            <a href="/cv.docx" download="Monwabisi_Gasebone_CV.docx" className="hover:text-brand-dark hover:underline">
               CV
             </a>
             <span aria-hidden="true">·</span>
