@@ -48,14 +48,14 @@ export default async function Home() {
             </Link>
             <Link
               href="/contact"
-              className="btn btn-outline rounded-lg border border-white/60 px-5 py-2.5 text-center"
+              className="btn btn-primary rounded-lg bg-brand px-5 py-2.5 text-center font-medium text-ink"
             >
               Contact me
             </Link>
             <a
               href={site.CV}
               download="Monwabisi_Gasebone_CV.docx"
-              className="btn btn-outline rounded-lg border border-white/60 px-5 py-2.5 text-center"
+              className="btn btn-primary rounded-lg bg-brand px-5 py-2.5 text-center font-medium text-ink"
             >
               Download CV
             </a>
