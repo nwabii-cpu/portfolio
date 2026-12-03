@@ -26,7 +26,7 @@ export async function getProjects(): Promise<Project[]> {
   return (data ?? []) as Project[];
 }
 
-// Never throws, so the home page still loads if Supabase is unreachable
+// never throws, so the home page still loads if Supabase is unreachable 
 export async function getFeaturedProject(): Promise<Project | null> {
   try {
     const supabase = await createClient();

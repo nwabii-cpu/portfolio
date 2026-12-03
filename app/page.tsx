@@ -65,7 +65,7 @@ export default async function Home() {
 
       <div className="mx-auto w-full max-w-4xl px-4 py-14">
         <section>
-          <h2 className="font-display text-4xl sm:text-5xl">Role that I&apos;m seeking</h2>
+          <h2 className="font-display text-4xl sm:text-5xl">Role that I'm seeking ?</h2>
           <p className="mt-5 text-lg leading-relaxed text-muted sm:text-xl">{site.roleIWant}</p>
         </section>
 
@@ -89,7 +89,7 @@ export default async function Home() {
             </div>
           ) : (
             <div className="mt-5 flex h-40 items-center justify-center rounded-xl bg-brand-tint px-4 text-center text-brand-dark">
-              screenshot of the featured project will appear here when I&apos;m done with my portfolio
+              screenshot of the featured project will appear here when I'm done with my portfolio
             </div>
           )}
           {featured ? (
@@ -128,7 +128,7 @@ export default async function Home() {
             </div>
           ) : (
             <p className="mt-5 text-lg text-muted">
-              capstone project will appear here when I&apos;m done with my portfolio
+              capstone project will appear here when I'm done with my portfolio
             </p>
           )}
         </section>
